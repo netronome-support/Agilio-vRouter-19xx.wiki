@@ -283,7 +283,9 @@ Extract the supplied agilio-vrouter-juju archive and navigate to the agilio-vrt5
 ./pull-contrail-charms.sh
 ```
 
-2. Modify the juju bundle **agilio-vrt-5.1.0-0.0_bundle.yaml** as required  
+2. Modify the juju bundle **agilio-vrt-5.1.0-0.0_bundle.yaml** as required to accurately suit your setup, specifically note the following parameters:
+* agilio-phy (Physical interface on the compute)
+* virtioforwarder-coremask (virtio-forwarder CPU mask)
 
 3. Deploy 
 ```
