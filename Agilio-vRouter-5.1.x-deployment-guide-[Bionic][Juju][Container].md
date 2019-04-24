@@ -270,10 +270,9 @@ Navigate to MAAS GUI -> Settings -> Package repositories
 1. Select "Add repository" and complete the form:
 Name = vrouter_repo
 URL = http://<MGMT_IP>/ubuntu
-Key = <The output of “cat vrouter_repo.key”>
+Key = <contents of vrouter_repo.key>
 Distribution = bionic
 Component = main
-```
 
 # Step 6 - Deploy
 
