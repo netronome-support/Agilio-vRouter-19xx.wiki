@@ -19,7 +19,13 @@ In the wiring diagram below you'll see that there are 4 machines connected via 2
 
 Note: A 3rd network is used for external access to the JH
 
+### Example wiring diagram
+
+***
+
 ![](https://github.com/netronome-support/Agilio-vRouter5-Containerized/blob/master/agilio-vrouter-5.1.0_example_wiring.png)
+
+***
 
 # Step 1 - Prepare Infrastructure
 
