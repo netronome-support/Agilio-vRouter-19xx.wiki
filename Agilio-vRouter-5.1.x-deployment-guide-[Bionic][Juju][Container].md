@@ -287,7 +287,7 @@ Extract the supplied agilio-vrouter-juju archive and navigate to the agilio-vrt5
 * agilio-phy (Physical interface on the compute)
 * virtioforwarder-coremask (virtio-forwarder CPU mask)
 
-The example bundle deploys one kernel-based- and one accelerated compute. Kernel-based node can be converted post deployment by adding the following relation:
+The example bundle deploys one kernel-based- and one accelerated compute. Kernel-based nodes can be converted to accelerated post deployment by adding the following relation:
 ```
 juju add-relation agilio-vrouter5:juju-info nova-compute:juju-info
 ```
