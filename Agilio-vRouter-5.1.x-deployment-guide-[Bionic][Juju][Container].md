@@ -95,9 +95,9 @@ Run the following script to enable forwarding over br0:
 ```
 #!/bin/bash
 
-/sbin/iptables -t nat -A POSTROUTING -o <MGMT_interface> -j MASQUERADE
-/sbin/iptables -A FORWARD -i <MGMT_interface> -o br0 -m state --state RELATED,ESTABLISHED -j ACCEPT
-/sbin/iptables -A FORWARD -i br0 -o <MGMT_interface> -j ACCEPT
+/sbin/iptables -t nat -A POSTROUTING -o <EXTERNAL_interface> -j MASQUERADE
+/sbin/iptables -A FORWARD -i <EXTERNAL_interface> -o br0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+/sbin/iptables -A FORWARD -i br0 -o <EXTERNAL_interface> -j ACCEPT
 sudo sysctl -w net.ipv4.ip_forward=1
 ```
 
