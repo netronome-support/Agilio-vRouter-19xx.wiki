@@ -41,7 +41,10 @@ apt-get install ipmitool
 apt -y install maas 
 snap install juju --classic
 
+## configure maas - note: configure the PXE interface IP in both cases
+dpkg-reconfigure maas-rack-controller 
 dpkg-reconfigure maas-region-controller
+
 ssh-keygen
 maas createadmin
 ## e.g. admin/netronome
@@ -53,7 +56,7 @@ maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 ```
 
 Define 2x bridges on the JH 
-1. br0 provides outside access to the rest of the computes in the cluster
+1. br0 provides external access to the computes in the cluster - very important*
 2. br1 provides underlay connectivity to the VMs on the JH such as neutron-api
 
 Typical contents of /etc/netplan/config.yaml are shown below; modify this accordingly.
