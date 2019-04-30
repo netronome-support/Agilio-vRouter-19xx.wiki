@@ -307,7 +307,7 @@ juju add-relation agilio-vrouter5:juju-info nova-compute:juju-info
 
 3. Deploy 
 ```
-./deploy
+./deploy.sh
 ```
 
 # Step 7 - Nightly build debugging
