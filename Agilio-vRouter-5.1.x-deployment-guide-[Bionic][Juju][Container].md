@@ -232,6 +232,9 @@ maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 ## Use package builder build nova packages
 NOTE: the package builder is shipped in the agilio-vrt5-juju bundle 
 ```
+# make sure docker is installed 
+apt-get -y install docker
+
 cd agilio-vrt5-juju-bundle/bionic-queens-nova-agilio-builder/
 ./00_build_dev_env_img.sh
 ./01_build_packages.sh
