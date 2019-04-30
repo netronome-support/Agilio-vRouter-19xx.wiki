@@ -126,6 +126,7 @@ Next, create an underlay network in MAAS.
 for i in 133 134 149;do
 ipmitool -I lanplus -H 172.26.2.$i -U ADMIN -P ADMIN chassis bootdev pxe
 ipmitool -I lanplus -H 172.26.2.$i -U ADMIN -P ADMIN chassis power reset
+ipmitool -I lanplus -H 172.26.2.$i -U ADMIN -P ADMIN chassis power on
 done
 ```
 
