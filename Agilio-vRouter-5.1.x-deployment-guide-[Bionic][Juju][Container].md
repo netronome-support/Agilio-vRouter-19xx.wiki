@@ -23,7 +23,7 @@ Note: A 3rd network is used for external access to the JH
 
 ***
 
-![](https://github.com/netronome-support/Agilio-vRouter5-Containerized/blob/master/agilio-vrouter-5.1.0_example_wiring.png)
+![](https://github.com/netronome-support/Agilio-vRouter5.1.x/blob/master/agilio-vrouter-5.1.0_example_wiring.png)
 
 ***
 
