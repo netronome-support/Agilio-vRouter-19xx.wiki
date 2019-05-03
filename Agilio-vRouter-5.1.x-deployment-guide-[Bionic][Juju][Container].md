@@ -333,3 +333,12 @@ docker-compose up -d
 cd ..
 done
 ```
+
+
+# Operational details
+```
+Default horizon creds
+Domain: admin_domain
+Admin: admin
+Password: password (configured in the bundle)
+```
