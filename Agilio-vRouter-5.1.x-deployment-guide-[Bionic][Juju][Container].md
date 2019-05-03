@@ -336,9 +336,8 @@ done
 
 
 # Operational details
-```
-Default horizon creds
+## Default horizon creds
+
 Domain: admin_domain
 Admin: admin
 Password: password (configured in the bundle)
-```
