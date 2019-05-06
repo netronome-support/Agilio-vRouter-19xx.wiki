@@ -102,7 +102,7 @@ sudo sysctl -w net.ipv4.ip_forward=1
 ```
 
 ## Add mgmt and underlay subnets
-NOTE: MAAS is intelligent enough to detect subnets on existing interfaces, thus the instructions below may not be required
+> NOTE: MAAS is intelligent enough to detect subnets on existing interfaces, thus the instructions below may not be required
 
 Log into the MAAS webUI using (credentials: admin/netronome):
 ```
