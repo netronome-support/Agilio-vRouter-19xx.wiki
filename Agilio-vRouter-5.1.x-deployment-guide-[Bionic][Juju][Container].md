@@ -55,7 +55,7 @@ maas-region apikey --username=admin > maas.admin.key
 maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 ```
 
-Define 2x bridges on the JH 
+## Define 2x bridges on the JH 
 1. br0 provides external access to the computes in the cluster - very important*
 2. br1 provides underlay connectivity to the VMs on the JH such as neutron-api
 
@@ -101,6 +101,8 @@ Run the following script to enable forwarding over br0:
 sudo sysctl -w net.ipv4.ip_forward=1
 ```
 
+## Add mgmt and underlay subnets
+NOTE: MAAS is intelligent enough to detect subnets on existing interfaces, thus the instructions below may not be required
 
 Log into the MAAS webUI using (credentials: admin/netronome):
 ```
