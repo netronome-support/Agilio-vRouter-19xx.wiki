@@ -12,9 +12,10 @@ This guide details the procedure of deploying accelerated vRouter computes.
 # Deployment
 
 The deployment procedure for an accelerated cluster is the same as for deploying a standard vRouter cluster, however with the delta being the following specifications:
-- Use the Agilio heat-templates provided by Netronome(these templates are based on Juniper's vanilla templates)
+- Use the Agilio heat-templates provided by Netronome instead of the ones on the contrail repo
+*NOTE The Agilio templates are based on Juniper's vanilla templates, therefore the configuration of network parameters etc can be found at the same locations
 
-Follow Juniper's RHOSP 13 deployment guide found here:
+Juniper's RHOSP 13 deployment guide can be found here:
 https://github.com/Juniper/contrail-tripleo-heat-templates/tree/stable/queens
 
 
