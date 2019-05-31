@@ -13,7 +13,7 @@ This guide details the procedure of deploying accelerated vRouter computes.
 
 The deployment procedure for an accelerated cluster is the *same* as for deploying a standard vRouter cluster(Juniper's RHOSP 13 deployment guide can be found here:
 https://github.com/Juniper/contrail-tripleo-heat-templates/tree/stable/queens), however with the *delta* being the following specifications:
-- Use the Agilio heat-templates provided by Netronome *instead* of the ones on the contrail repo
+- Use the Agilio heat-templates provided by Netronome *instead* of the ones in the contrail repo
 
 1 - Specify contrail environment variables as previously in *tripleo-heat-templates/environments/contrail/contrail-services.yaml*
 
