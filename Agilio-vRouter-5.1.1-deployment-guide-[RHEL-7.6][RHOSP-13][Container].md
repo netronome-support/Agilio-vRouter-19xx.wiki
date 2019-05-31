@@ -21,7 +21,7 @@ https://github.com/Juniper/contrail-tripleo-heat-templates/tree/stable/queens), 
 
 3 - Add Docker Hub credentials to *tripleo-heat-templates/agilio/agilio_post.sh*
 
-4 - An example of a working deployment cmd is tripleo-heat-templates/deploy_rhosp.sh
+4 - An example of a working deployment cmd can be found at tripleo-heat-templates/deploy_rhosp.sh
 
 
 
