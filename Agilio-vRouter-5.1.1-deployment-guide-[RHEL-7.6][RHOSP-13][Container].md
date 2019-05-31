@@ -15,8 +15,11 @@ The deployment procedure for an accelerated cluster is the *same* as for deployi
 https://github.com/Juniper/contrail-tripleo-heat-templates/tree/stable/queens), however with the *delta* being the following specifications:
 - Use the Agilio heat-templates provided by Netronome *instead* of the ones on the contrail repo
 1 - Specify contrail environment variables as previously in *tripleo-heat-templates/environments/contrail/contrail-services.yaml*
+
 2 - Specify additional environment variables in *tripleo-heat-templates/agilio/agilio-env.yaml*
+
 3 - Add Docker Hub credentials to *tripleo-heat-templates/agilio/agilio_post.sh*
+
 4 - An example of a working deployment cmd is tripleo-heat-templates/deploy_rhosp.sh
 
 
