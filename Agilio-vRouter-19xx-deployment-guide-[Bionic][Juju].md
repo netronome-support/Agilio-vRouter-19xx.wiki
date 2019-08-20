@@ -1,6 +1,6 @@
 # Overview
 
-This guide details the procedure to deploy Contrail 5.1.0 on Bionic using Juju and containers.
+This guide details the procedure to deploy accelerated CN 19xx on Bionic using Juju.
 
 ## Requirements 
 ### Software
