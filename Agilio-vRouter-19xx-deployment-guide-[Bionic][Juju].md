@@ -9,7 +9,7 @@ This guide details the procedure to deploy Contrail 5.1.0 on Bionic using Juju a
 
 ### Hardware
 In this example 4 baremetal machines were used:
-* 1x Orchestrator/JH(Jump Host)
+* 1x Orchestrator/JH(Jump Host)/KVM host
 * 1x Controller (with at least 64 GB RAM)
 * 2x Computes
 
@@ -55,9 +55,9 @@ maas-region apikey --username=admin > maas.admin.key
 maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 ```
 
-## Define 2x bridges on the JH 
+## Define 2 bridges on the JH/KVM host 
 1. br0 provides external access to the computes in the cluster - very important*
-2. br1 provides underlay connectivity to the VMs on the JH such as neutron-api
+2. br1 provides underlay connectivity to the VMs on the KVM host such as neutron-api
 
 Typical contents of /etc/netplan/config.yaml are shown below; modify this accordingly.
 
