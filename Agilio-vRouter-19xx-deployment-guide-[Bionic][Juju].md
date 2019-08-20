@@ -228,68 +228,7 @@ maas login admin http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 3. Bootstrap the juju controller:
 - juju bootstrap --debug --no-gui --bootstrap-constraints tags=juju mymaas myjujucontroller
 
-
-# Step 5 - Setup repo with patched openstack-nova packages:
-
-## Use package builder build nova packages
-NOTE: the package builder is shipped in the agilio-vrt5-juju bundle 
-```
-# make sure docker is installed 
-apt-get -y install docker
-
-cd agilio-vrt5-juju-bundle/bionic-queens-nova-agilio-builder/
-./00_build_dev_env_img.sh
-./01_build_packages.sh
-
-## This action returns a tarball and a folder "agilio_debs/" that contains the patched agilio debs. Copy the aforementioned debs to /var/www/html/
-```
-
-## Setup repo to host packages
-```
-apt install -y gnupg dpkg-sig rng-tools reprepro apache2
-gpg --gen-key
-gpg --armor --output vrouter_repo.key --export #remember the location of this key for future steps
-
-## Make repository configuration directory.
-cd /var/www/html/
-mkdir -p ubuntu/conf
-cd ubuntu/conf
- 
-cat <<EOF > distributions
-Origin: contrail.juniper.net
-Label: contrail.juniper.net
-Codename: bionic
-Architectures: amd64 source
-Components: main
-Description: Contrail 5 Repository
-SignWith: yes
-DebOverride: override.bionic
-DscOverride: override.bionic
-EOF
- 
-cat <<EOF > options
-verbose
-ask-passphrase
-basedir /var/www/html/ubuntu
-EOF
- 
-touch override.bionic
- 
-cd /var/www/html/ubuntu
-reprepro --ask-passphrase -Vb . includedeb bionic /var/www/html/*.deb
-```
-
-## Add the repo to MAAS
-
-Navigate to MAAS GUI -> Settings -> Package repositories
-1. Select "Add repository" and complete the form:
-Name = vrouter_repo
-URL = http://<MGMT_IP>/ubuntu
-Key = <contents of vrouter_repo.key>
-Distribution = bionic
-Component = main
-
-# Step 6 - Deploy
+# Step 5 - Deploy
 
 Extract the supplied agilio-vrouter-juju archive and navigate to the agilio-vrt5-juju-bundle directory
 
@@ -312,7 +251,7 @@ juju add-relation agilio-vrouter5:juju-info nova-compute:juju-info
 ./deploy.sh
 ```
 
-# Step 7 - Nightly build debugging
+# Step 6 - Nightly build debugging
 5.1.x is currently only available as a nightly build, hence chances are good issues will be run into.
 
 One such well known issue in build 573 is hostname related, where the following workaround is applicable:
