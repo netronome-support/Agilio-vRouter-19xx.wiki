@@ -4,24 +4,22 @@ This guide details the procedure of deploying accelerated vRouter computes.
 
 # Requirements
 
-- https://github.com/Juniper/contrail-tripleo-heat-templates/tree/stable/queens (Juniper's RHOSP 13 deployment guide)
 - Computes(to be accelerated) equipped with Netronome Agilio CX SmartNIC (https://www.netronome.com/products/agilio-cx/)
-- Agilio heat-templates (provided by Netronome)
-- Agilio container images (provided by Netronome)
+- Agilio heat-template plugin (provided by Netronome)
 
 # Deployment
+## Step 1 - Prepare cluster for deployment
+Follow Juniper's RHOSP 13 deployment guide (https://github.com/Juniper/contrail-tripleo-heat-templates/tree/stable/queens) up to the point of "deploy the stack" without kicking of a deployment.
 
-The deployment procedure for an accelerated cluster is the *same* as for deploying a standard vRouter cluster(Juniper's RHOSP 13 deployment guide can be found here:
-https://github.com/Juniper/contrail-tripleo-heat-templates/tree/stable/queens), however with the *delta* being the following specifications:
-- Use the Agilio heat-templates provided by Netronome *instead* of the ones in the contrail repo
+## Step 2 - Configure Agilio plugin
+- Extract the Agilio plugin archive and copy the "agilio-plugin" folder into the triple tripleo-heat-templates directory
+- Navigate to the agilio-plugin directory
+- Open and modify agilio-env.yaml to suit your environment
+```Note - Reserve at least 1375 * 2M hugepages for virtio-forwarder```
+- Add Docker Hub credentials to *agilio_post.sh*
 
-1 - Specify contrail environment variables as previously in *tripleo-heat-templates/environments/contrail/contrail-services.yaml*
-
-2 - Specify additional environment variables in *tripleo-heat-templates/agilio/agilio-env.yaml*
-
-3 - Add Docker Hub credentials to *tripleo-heat-templates/agilio/agilio_post.sh*
-
-4 - An example of a working deployment cmd can be found at tripleo-heat-templates/deploy_rhosp.sh
+## Step 3 - Deploy cluster
+An example of a working deployment script can be found deploy_rhosp.sh
 
 
 
