@@ -237,11 +237,13 @@ Extract the supplied agilio-vrouter-juju archive and navigate to the agilio-vrt5
 ./pull-contrail-charms.sh
 ```
 
-2. Modify the juju bundle **agilio-vrt-5.1.0-0.0_bundle.yaml** as required to accurately suit your setup, specifically note the following parameters:
+2. Modify the juju bundle **agilio-vrt-19xx_bundle.yaml** as required to suit your setup, specifically note the following parameters:
 * agilio-phy (Physical interface on the compute)
 * virtioforwarder-coremask (virtio-forwarder CPU mask)
+* agilio-user (Docker Hub username)
+* agilio-password (Docker Hub password)
 
-The example bundle deploys one kernel-based- and one accelerated compute. Kernel-based nodes can be converted to accelerated post deployment by adding the following relation:
+The example bundle deploys one kernel-based- and one accelerated compute - this of course can be changed in the bundle. Furthermore, kernel-based vRouter computes can be converted to accelerated post deployment by adding the following relation:
 ```
 juju add-relation agilio-vrouter5:juju-info nova-compute:juju-info
 ```
@@ -251,7 +253,7 @@ juju add-relation agilio-vrouter5:juju-info nova-compute:juju-info
 ./deploy.sh
 ```
 
-# Step 6 - Nightly build debugging
+# Step 6 - General vRouter debugging tips
 5.1.x is currently only available as a nightly build, hence chances are good issues will be run into.
 
 One such well known issue in build 573 is hostname related, where the following workaround is applicable:
