@@ -102,7 +102,7 @@ sudo sysctl -w net.ipv4.ip_forward=1
 ```
 
 ## Add mgmt and underlay subnets
-> NOTE: MAAS is intelligent enough to detect subnets on existing interfaces, thus the instructions below may not be required
+> NOTE: MAAS should detect subnets on existing interfaces, thus the instructions below may not be required
 
 Log into the MAAS webUI using (credentials: admin/netronome):
 ```
@@ -136,7 +136,7 @@ After PXE booting the physical nodes, new nodes will appear in the MAAS webUI. E
 
 ### Configure general MAAS settings
 Under MAAS settings:
-- Ensure that Ubuntu 18 is used for commissioning and deployment.
+- Ensure that Ubuntu 18 is selected for commissioning and deployment.
 
 Subsequently, commission the physical nodes in MAAS: “take action” drop down and select “commission”.
 ```
@@ -146,7 +146,7 @@ After commissioning the nodes, give the MGMT & UNDERLAY ports on the control and
 
 ### Create tags
 The following kernel command line options are required by agilio-vrouter:
-* Sufficient 2M hugepages for the virtio-forwarder 
+* Sufficient 2M hugepages for the virtio-forwarder ```(Note: Virtio-forwarder requires at least 1375x 2M hugepages)```
 * iommu enablement for the SR-IOV passthrough
 
 This should be done in MAAS by adding a tag with the required kernel options using the following commands:
@@ -159,7 +159,6 @@ maas login <profile_name> http://localhost:5240/MAAS/api/2.0 - < maas.admin.key
 # Create tag
 maas <profile_name> tags create name='<tag_name>' comment='<a_comment>' kernel_opts='intel_iommu=on iommu=pt default_hugepagesz=2M hugepagesz=2M hugepages=<nr_hugepages>'
 ```
-Note: Virtio-forwarder requires at least 1375x 2M hugepages
 
 The next step is to assign the above created tags to the accelerated-computes. Navigate to the "Agilio" nodes on the MAAS GUI and assign the created tag (Done in MAAS webUI -> Machine configuration)
 
