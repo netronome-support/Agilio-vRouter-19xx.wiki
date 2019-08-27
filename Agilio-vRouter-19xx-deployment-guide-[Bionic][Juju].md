@@ -4,7 +4,7 @@ This guide details the procedure to deploy accelerated CN 19xx on Bionic using J
 
 ## Requirements 
 ### Software
-* Netronome's agilio-vrt5-juju bundle 
+* Netronome's agilio-vrt5-juju bundle (Docker Hub account required for access to containers)
 * Juniper hub credentials for registry access
 
 ### Hardware
