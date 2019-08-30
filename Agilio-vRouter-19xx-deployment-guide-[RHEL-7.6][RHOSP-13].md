@@ -17,7 +17,7 @@ Follow Juniper's RHOSP 13 deployment guide (https://github.com/Juniper/contrail-
 - Modify *agilio-env.yaml* to suit your environment
 
 ```Note - Reserve at least 1375 * 2M hugepages for virtio-forwarder```
-- Add Docker Hub credentials to *agilio_post.sh*
+- Add Docker Hub credentials to *agilio_upgrade.sh*
 
 ## Step 3 - Deploy cluster
 Run *deploy_rhosp.sh* to kick off the deployment
