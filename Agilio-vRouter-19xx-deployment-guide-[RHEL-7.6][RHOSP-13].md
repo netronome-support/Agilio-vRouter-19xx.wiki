@@ -16,7 +16,7 @@ Follow Juniper's RHOSP 13 deployment guide (https://github.com/Juniper/contrail-
 ## Step 2 - Configure Agilio plugin
 - Extract the Agilio plugin archive and copy the *agilio-plugin* folder into the *tripleo-heat-templates* directory
 - Navigate to the *agilio-plugin* directory
-- Modify *agilio-env.yaml* to suit your environment
+- Edit *agilio-env.yaml* as per your environment
 
 >**Note:** Reserve at least 1375 * 2M hugepages for virtio-forwarder
 - Add Docker Hub credentials to *agilio_upgrade.sh*
