@@ -8,7 +8,7 @@ This guide details the procedure of deploying accelerated vRouter computes.
 - Agilio heat-template plugin (provided by Netronome)
 - Docker Hub account
 
-*Note please register at https://help.netronome.com for access to the Agilio HT plugin
+```Note | please register at https://help.netronome.com for access to the Agilio HT plugin```
 
 # Deployment
 ## Step 1 - Prepare cluster for deployment
