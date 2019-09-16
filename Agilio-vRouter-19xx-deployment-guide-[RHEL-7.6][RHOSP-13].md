@@ -4,7 +4,7 @@ This guide describes the procedure for deploying accelerated Agilio-vRouter comp
 
 # Requirements
 
-- One ore more Compute hosts equipped with [Netronome Agilio CX SmartNIC](https://www.netronome.com/products/agilio-cx)
+- One or more Compute hosts equipped with [Netronome Agilio CX SmartNIC](https://www.netronome.com/products/agilio-cx)
 - Agilio heat-template plugin (provided by Netronome)
 >**Note:** Please register [here](https://help.netronome.com) for access to the Agilio HT plugin
 - Docker Hub account
