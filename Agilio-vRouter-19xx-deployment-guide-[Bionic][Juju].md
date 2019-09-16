@@ -6,12 +6,15 @@ This guide details the procedure to deploy accelerated CN 19xx on Bionic using J
 ### Software
 * Netronome's agilio-vrt5-juju bundle (Docker Hub account required for access to containers)
 * Juniper hub credentials for registry access
+* Agilio heat-template plugin (provided by Netronome)
+>**Note:** Please register [here](https://help.netronome.com) for access to the Agilio HT plugin
+* Docker Hub account
 
 ### Hardware
 In this example 4 baremetal machines were used:
 * 1x Orchestrator/JH(Jump Host)/KVM host
 * 1x Controller (with at least 64 GB RAM)
-* 2x Computes
+* One or more Compute hosts equipped with [Netronome Agilio CX SmartNIC](https://www.netronome.com/products/agilio-cx)
 
 In the wiring diagram below you'll see that there are 4 machines connected via 2 networks
 * MGMT - VID u106 
